@@ -7,7 +7,6 @@
         <version>pace_replacement_version-SNAPSHOT</version>
     </parent>
 
-    <groupId>org.webank</groupId>
     <artifactId>inbs-car-service</artifactId>
 
     <properties>
@@ -15,4 +14,74 @@
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <dependencies>
+
+        <dependency>
+            <groupId>cn.webank.cnc.inbs.car</groupId>
+            <artifactId>inbs-car-domain</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.webank.cnc.inbs.car</groupId>
+            <artifactId>inbs-car-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.webank.cnc.sdk</groupId>
+            <artifactId>zcnc-sdk-starter-core</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.webank.cnc.sdk</groupId>
+            <artifactId>zcnc-sdk-starter-rmb</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.webank.cnc.sdk</groupId>
+            <artifactId>zcnc-sdk-starter-db</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.webank.cnc.sdk</groupId>
+            <artifactId>zcnc-sdk-starter-state-machine</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.webank.cnc.sdk</groupId>
+            <artifactId>zcnc-sdk-starter-systemstatus</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.webank.cnc.bmp</groupId>
+            <artifactId>zbmp-service-sdk</artifactId>
+            <exclusions>
+                <exclusion>
+                    <artifactId>xstream</artifactId>
+                    <groupId>com.thoughtworks.xstream</groupId>
+                </exclusion>
+            </exclusions>
+            <version>3.0.6-SNAPSHOT</version>
+        </dependency>
+
+        <!-- Test dependencies -->
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>junit</groupId>
+            <artifactId>junit</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+        <dependency>
+            <groupId>org.mockito</groupId>
+            <artifactId>mockito-core</artifactId>
+            <scope>test</scope>
+        </dependency>
+
+    </dependencies>
 </project>

@@ -7,7 +7,6 @@
         <version>pace_replacement_version-SNAPSHOT</version>
     </parent>
 
-    <groupId>org.webank</groupId>
     <artifactId>inbs-car-db</artifactId>
 
     <properties>
@@ -15,4 +14,100 @@
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+    <dependencies>
+        <dependency>
+            <groupId>cn.webank.cnc.sdk</groupId>
+            <artifactId>zcnc-sdk-starter-core</artifactId>
+        </dependency>
+    </dependencies>
+
+    <build>
+        <resources>
+            <resource>
+                <directory>erm</directory>
+                <filtering>false</filtering>
+                <targetPath>${basedir}/src/main/resources/erm</targetPath>
+            </resource>
+            <resource>
+                <directory>src/main/resources</directory>
+                <filtering>true</filtering>
+                <excludes>
+                    <exclude>dev/*.properties</exclude>
+                    <exclude>*.properties</exclude>
+                </excludes>
+            </resource>
+            <resource>
+                <directory>${basedir}/src/main/resources</directory>
+                <includes>
+                    <include>**/*.xml</include>
+                </includes>
+                <filtering>false</filtering>
+            </resource>
+
+        </resources>
+
+        <plugins>
+
+            <plugin>
+                <groupId>cn.webank.cnc.sdk</groupId>
+                <artifactId>zcnc-sdk-starter-mybatisplugin</artifactId>
+                <executions>
+                    <execution>
+                        <goals>
+                            <goal>generate</goal>
+                        </goals>
+                        <phase>generate-sources</phase>
+                    </execution>
+                </executions>
+                <configuration>
+                    <sources>
+                        <source>${basedir}/table</source>
+                    </sources>
+                    <enableSourceIsDirectory>true</enableSourceIsDirectory>
+                    <enableSqlAdditional>true</enableSqlAdditional>
+                    <outputDirectory>${basedir}/src/main/java</outputDirectory>
+                    <outputXMLDirectory>${basedir}/src/main/resources</outputXMLDirectory>
+                    <basePackage>cn.webank.cnc.midnfs.db</basePackage>
+                    <targetPackage>cn.webank.cnc.midnfs.db</targetPackage>
+                    <jpaSwitch>N</jpaSwitch>
+                    <generateConditionExample>false</generateConditionExample>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-jar-plugin</artifactId>
+                <configuration>
+                    <archive>
+                        <manifest>
+                            <addClasspath>true</addClasspath>
+                            <classpathPrefix>dependency/</classpathPrefix>
+                            <mainClass>org.springframework.batch.core.launch.support.CommandLineJobRunner</mainClass>
+                            <useUniqueVersions>false</useUniqueVersions>
+                        </manifest>
+                    </archive>
+                </configuration>
+            </plugin>
+
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-dependency-plugin</artifactId>
+                <configuration>
+                    <includeScope>runtime</includeScope>
+                    <useBaseVersion>true</useBaseVersion>
+                </configuration>
+            </plugin>
+            <plugin>
+                <groupId>org.apache.maven.plugins</groupId>
+                <artifactId>maven-resources-plugin</artifactId>
+                <configuration>
+                    <nonFilteredFileExtensions>
+                        <nonFilteredFileExtension>xls</nonFilteredFileExtension>
+                    </nonFilteredFileExtensions>
+                </configuration>
+            </plugin>
+        </plugins>
+
+    </build>
 </project>

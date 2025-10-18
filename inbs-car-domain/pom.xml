@@ -7,7 +7,6 @@
         <version>pace_replacement_version-SNAPSHOT</version>
     </parent>
 
-    <groupId>org.webank</groupId>
     <artifactId>inbs-car-domain</artifactId>
 
     <properties>
@@ -15,4 +14,31 @@
         <maven.compiler.target>8</maven.compiler.target>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
     </properties>
+
+
+    <dependencies>
+
+        <dependency>
+            <groupId>cn.webank.cnc.inbs.car</groupId>
+            <artifactId>inbs-car-common</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.webank.cnc.inbs.car</groupId>
+            <artifactId>inbs-car-db</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>cn.webank.cnc.inbs.car</groupId>
+            <artifactId>inbs-car-facility</artifactId>
+        </dependency>
+
+        <dependency>
+            <groupId>org.projectlombok</groupId>
+            <artifactId>lombok</artifactId>
+            <scope>provided</scope>
+        </dependency>
+
+    </dependencies>
+
 </project>
